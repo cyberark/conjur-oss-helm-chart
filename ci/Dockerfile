@@ -1,27 +1,29 @@
 FROM google/cloud-sdk
 
-ARG HELM_VERSION=3.1.3
-ARG KUBECTL_VERSION=1.16.9
+ARG HELM_VERSION=3.22.2
+ARG KUBECTL_VERSION=v1.37.4
 
 RUN mkdir -p /src
 WORKDIR /src
 
 # Install Docker client
+# (keyring + sources.list.d: 'apt-key' and 'software-properties-common' are
+# not available on current Debian releases)
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-                       apt-transport-https \
                        ca-certificates \
                        curl \
                        gnupg2 \
-                       software-properties-common \
                        wget && \
     distro="$(. /etc/os-release; echo $ID)" && \
-    release="$(lsb_release -cs)" && \
-    wget -q -O /tmp/docker_repo_key "https://download.docker.com/linux/$distro/gpg" && \
-    apt-key add /tmp/docker_repo_key && \
-    add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/$distro $release stable" && \
+    release="$(. /etc/os-release; echo $VERSION_CODENAME)" && \
+    install -m 0755 -d /etc/apt/keyrings && \
+    wget -q -O /etc/apt/keyrings/docker.asc "https://download.docker.com/linux/$distro/gpg" && \
+    chmod a+r /etc/apt/keyrings/docker.asc && \
+    echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/$distro $release stable" \
+      > /etc/apt/sources.list.d/docker.list && \
     apt-get update && \
-    apt-get install -y --no-install-recommends docker-ce && \
+    apt-get install -y --no-install-recommends docker-ce-cli && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 

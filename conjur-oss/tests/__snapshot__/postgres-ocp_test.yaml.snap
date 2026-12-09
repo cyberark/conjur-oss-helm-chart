@@ -68,7 +68,7 @@ should match snapshot of default values:
                     secretKeyRef:
                       key: key
                       name: RELEASE-NAME-conjur-database-password
-              image: postgres:15
+              image: postgres:18
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 exec:

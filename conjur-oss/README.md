@@ -383,13 +383,13 @@ The following table lists the configurable parameters of the Conjur Open Source 
 |`image.pullPolicy`|Pull policy for Conjur Docker image|`"Always"`|
 |`logLevel`|Conjur log level. Set to 'debug' to enable detailed debug logs in the Conjur container |`"info"`|
 |`nginx.image.repository`|NGINX Docker image repository|`"nginx"`|
-|`nginx.image.tag`|NGINX Docker image tag|`"1.29"`|
+|`nginx.image.tag`|NGINX Docker image tag|`"1.31"`|
 |`nginx.image.pullPolicy`|Pull policy for NGINX Docker image|`"IfNotPresent"`|
 |`nginx.resources`|Resource requests and limits for nginx pod|`{}`|
 |`openshift.enabled`|Indicates that Conjur is to be installed on an OpenShift platform|`false`|
 |`postgres.image.pullPolicy`|Pull policy for postgres Docker image|`"IfNotPresent"`|
 |`postgres.image.repository`|postgres Docker image repository|`"postgres"`|
-|`postgres.image.tag`|postgres Docker image tag|`"10.16"`|
+|`postgres.image.tag`|postgres Docker image tag|`"18"`|
 |`postgres.persistentVolume.create`|Create a peristent volume to back the PostgreSQL data|`true`|
 |`postgres.persistentVolume.size`|Size of persistent volume to be created for PostgreSQL|`"8Gi"`|
 |`postgres.persistentVolume.storageClass`|Storage class to be used for PostgreSQL persistent volume claim|`nil`|
@@ -413,7 +413,7 @@ The following table lists the configurable parameters of the Conjur Open Source 
 |`exportAPIkey.secretName`|Name of the Secret to store the authentication token (in a file called token.json)|`"conjur-oss-conjur-admin-token"`|
 |`exportAPIkey.ttl`|How long the token will remain valid (use a valid `date -d` value, e.g. 15 minutes, 1 day)|"10 minutes"|
 |`exportAPIkey.image.repository`|Image used for the container which executes the script [export.sh](./files/export.sh) to generate the token|`registry.gitlab.com/gitlab-ci-utils/curl-jq`|
-|`exportAPIkey.image.tag`|Image tag|`"3.2.1"`|
+|`exportAPIkey.image.tag`|Image tag|`"5.0.3"`|
 |`exportAPIkey.image.pullPolicy`|Image pull policy|`Always`|
 
 ### Deploying Without Persistent Volume Support (e.g. for MiniKube, KataCoda)

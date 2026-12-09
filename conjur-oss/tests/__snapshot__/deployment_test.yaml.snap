@@ -37,7 +37,7 @@ should match snapshot of default values:
             release: RELEASE-NAME
         spec:
           containers:
-            - image: nginx:1.29
+            - image: nginx:1.31
               imagePullPolicy: Always
               livenessProbe:
                 failureThreshold: 180
