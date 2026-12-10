@@ -79,7 +79,7 @@ nginx:
     # repository: registry.connect.redhat.com/cyberark/conjur-nginx
     # tag: latest
     repository: nginx          # https://hub.docker.com/_/nginx/
-    tag: '1.29'
+    tag: '1.31'
     pullPolicy: Always
 
   # If you do want to specify resources, uncomment the following lines, adjust
@@ -104,7 +104,7 @@ postgres:
     # repository: registry.redhat.io/rhel8/postgresql-15
     # tag: latest
     repository: postgres       # https://hub.docker.com/_/postgres/
-    tag: '15'
+    tag: '18'
     pullPolicy: Always
       
   persistentVolume:
@@ -218,5 +218,5 @@ exportAPIkey:
   ttl: "10 minutes"
   image:
     repository: registry.gitlab.com/gitlab-ci-utils/curl-jq
-    tag: "3.2.1"
+    tag: "5.0.3"
     pullPolicy: Always

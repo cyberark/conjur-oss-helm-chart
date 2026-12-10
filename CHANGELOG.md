@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+## [2.2.0] - 2026-12-09
+
+### Changed
+
+- Default Postgres image updated from `15` to `18`, in line with the Conjur Enterprise appliance. **Upgrade note:** Postgres cannot start on a data directory written by an earlier major version. Existing installs with a persistent volume must dump and restore the database (or use `pg_upgrade`) before upgrading, or pin `postgres.image.tag` to `15`.
+- Default NGINX image updated from `1.29` to `1.31`.
+- Default `exportAPIkey` curl-jq image updated from `3.2.1` to `5.0.3`.
+
 ## [2.1.2] - 2026-02-26
 
 ### Changed

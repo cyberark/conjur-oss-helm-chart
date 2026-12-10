@@ -31,9 +31,12 @@ test_id="$(random_string)"
 kubectl_curr_ver=$(curl -L -s https://dl.k8s.io/release/stable.txt)
 
 export CONJUR_NAMESPACE="${CONJUR_NAMESPACE:-conjur-oss-test-$test_id}"
-export HELM_INSTALL_TIMEOUT="${HELM_INSTALL_TIMEOUT:-180}"
+export HELM_INSTALL_TIMEOUT="${HELM_INSTALL_TIMEOUT:-600}"
+# The external LoadBalancer Service is AWS-oriented and never gets an address on
+# GKE, which makes 'helm install --wait' time out. The chart test does not use it.
+export HELM_INSTALL_ARGS="${HELM_INSTALL_ARGS:---set service.external.enabled=false}"
 export HELM_TEST_LOGGING="${HELM_TEST_LOGGING:-true}"
-export HELM_VERSION="${HELM_VERSION:-3.19.0}"
+export HELM_VERSION="${HELM_VERSION:-3.22.2}"
 export KUBECTL_VERSION="${KUBECTL_VERSION:-$kubectl_curr_ver}"
 export RELEASE_NAME="$CONJUR_NAMESPACE"
 export SKIP_GCLOUD_LOGIN="${SKIP_GCLOUD_LOGIN:-false}"

@@ -77,7 +77,7 @@ pipeline {
 
     stage('GKE Build and Test') {
       environment {
-        HELM_VERSION = "3.1.3"
+        HELM_VERSION = "3.22.2"
       }
       steps {
         script {

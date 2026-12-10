@@ -76,7 +76,7 @@ should match snapshot of default values:
                       name: RELEASE-NAME-conjur-database-password
                 - name: PGDATA
                   value: /var/lib/postgresql/data/pgdata
-              image: postgres:15
+              image: postgres:18
               imagePullPolicy: Always
               name: postgres
               volumeMounts:
